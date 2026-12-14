@@ -158,20 +158,24 @@
 
         return `
           <article class="card-hover bg-white rounded-3xl border border-pink-100 overflow-hidden shadow-sm flex flex-col">
-            <div class="relative p-5 bg-gradient-to-br ${product.accent} text-white">
-              <div class="flex items-start justify-between gap-2">
-                <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold">
-                  ✨ ${product.badge}
-                </span>
-                <span class="text-4xl drop-shadow-md">${product.emoji}</span>
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-brand-cocoa">
+              <img
+                src="${product.imagen}"
+                alt="${product.nombre}"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <span class="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-full bg-brand-pink/90 backdrop-blur-sm text-white text-xs font-bold shadow">
+                ✨ ${product.badge}
+              </span>
+              <div class="absolute top-3 right-3 inline-flex items-baseline gap-1 bg-white/95 text-brand-cocoa px-3.5 py-1 rounded-full shadow-lg">
+                <span class="text-lg font-extrabold text-brand-pink">${formatPrice(currentOption.precio)}</span>
+                <span class="text-[10px] font-bold text-brand-cocoa/70">USD</span>
               </div>
-              <div class="mt-4">
-                <h3 class="font-display text-2xl font-extrabold leading-tight">${product.nombre}</h3>
-                <p class="text-xs text-white/90 font-medium mt-0.5">${product.subtitulo}</p>
-              </div>
-              <div class="mt-3 inline-flex items-baseline gap-1 bg-white text-brand-cocoa px-3.5 py-1 rounded-full shadow-md">
-                <span class="text-xl font-extrabold text-brand-pink">${formatPrice(currentOption.precio)}</span>
-                <span class="text-[11px] font-bold text-brand-cocoa/70">USD</span>
+              <div class="absolute bottom-3 left-4 right-4 text-white">
+                <h3 class="font-display text-2xl font-extrabold leading-tight drop-shadow">${product.nombre}</h3>
+                <p class="text-xs text-pink-100 font-medium mt-0.5 drop-shadow">${product.subtitulo}</p>
               </div>
             </div>
 
@@ -240,7 +244,8 @@
       nombre: product.nombre,
       detalle: parts.join(' • ') || product.subtitulo,
       precio: opt.precio,
-      emoji: product.emoji
+      emoji: product.emoji,
+      imagen: product.imagen
     };
   }
 
@@ -290,10 +295,13 @@
       .map(
         (item, index) => `
           <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-brand-cream border border-pink-100">
-            <div class="min-w-0">
-              <p class="font-bold text-sm text-brand-cocoa truncate">${item.emoji} ${item.nombre}</p>
-              <p class="text-xs text-brand-berry/80 truncate">${item.detalle}</p>
-              <p class="text-xs font-extrabold text-brand-pink mt-1">${formatPrice(item.precio)} c/u</p>
+            <div class="flex items-center gap-3 min-w-0">
+              ${item.imagen ? `<img src="${item.imagen}" alt="${item.nombre}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-pink-100" />` : ''}
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-brand-cocoa truncate">${item.nombre}</p>
+                <p class="text-xs text-brand-berry/80 truncate">${item.detalle}</p>
+                <p class="text-xs font-extrabold text-brand-pink mt-1">${formatPrice(item.precio)} c/u</p>
+              </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-cart-op="dec" data-idx="${index}" class="w-7 h-7 rounded-full bg-white border border-pink-200 font-bold text-brand-cocoa hover:bg-pink-50">−</button>

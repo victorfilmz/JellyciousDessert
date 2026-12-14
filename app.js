@@ -383,7 +383,7 @@
   document.getElementById('btn-send-whatsapp').addEventListener('click', sendCartWhatsApp);
 
   // Init
-  fetch('productos.json')
+  fetch('productos.json?v=2')
     .then((res) => res.json())
     .then((data) => {
       catalogData = data;

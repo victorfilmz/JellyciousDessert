@@ -15,7 +15,6 @@
   const cartModalEl = document.getElementById('cart-modal');
   const cartItemsEl = document.getElementById('cart-items');
   const cartTotalEl = document.getElementById('cart-total');
-  const flyerModalEl = document.getElementById('flyer-modal');
   const toastEl = document.getElementById('toast');
 
   function loadCart() {
@@ -338,18 +337,6 @@
     document.body.style.overflow = '';
   }
 
-  function openFlyer() {
-    flyerModalEl.classList.remove('hidden');
-    flyerModalEl.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeFlyer() {
-    flyerModalEl.classList.add('hidden');
-    flyerModalEl.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-
   function sendCartWhatsApp() {
     if (!cart.length) {
       showToast('⚠️ Agrega al menos un postre al carrito');
@@ -394,11 +381,6 @@
     showToast('🗑️ Carrito vaciado');
   });
   document.getElementById('btn-send-whatsapp').addEventListener('click', sendCartWhatsApp);
-
-  document.getElementById('btn-open-flyer').addEventListener('click', openFlyer);
-  document.getElementById('btn-open-flyer-hero').addEventListener('click', openFlyer);
-  document.getElementById('btn-close-flyer').addEventListener('click', closeFlyer);
-  document.getElementById('flyer-backdrop').addEventListener('click', closeFlyer);
 
   // Init
   fetch('productos.json')

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jellycious Dessert | Catálogo de Ventas Navideñas</title>
+  <meta name="description" content="Jellycious Dessert — donde el postre es nuestra especialidad. Catálogo de Ventas Navideñas: Coquito, Tres Leches, Flan de Queso, Polvorones y Quesitos. Entregas 21 y 22 de diciembre." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              pink: '#E91E8C',
+              hot: '#FF2E93',
+              blush: '#FFF0F6',
+              cream: '#FFF9F5',
+              cocoa: '#2A121E',
+              berry: '#7A0D3D',
+              gold: '#D4AF37'
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            script: ['"Pacifico"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFF9F5;
+      color: #2A121E;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(233, 30, 140, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(212, 175, 55, 0.22), transparent 45%),
+        linear-gradient(135deg, #2A121E 0%, #5A0F32 55%, #8A1147 100%);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(233, 30, 140, 0.18);
+    }
+    .pill-active {
+      background: linear-gradient(135deg, #E91E8C, #B8146C);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px -4px rgba(233, 30, 140, 0.45);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Festive Bar -->
+  <div class="bg-gradient-to-r from-brand-berry via-brand-pink to-brand-berry text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+    🎄 <strong>Ventas Navideñas</strong> • Entregas: <span class="underline decoration-brand-gold decoration-2 underline-offset-2 font-bold">21 y 22 de diciembre</span> • Pedidos al <a href="https://wa.me/17873682541" target="_blank" rel="noopener" class="font-bold hover:text-amber-200 transition">787-368-2541</a>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-pink-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="assets/logo.jpg" alt="Jellycious Dessert Logo" class="w-12 h-12 rounded-full object-cover ring-2 ring-brand-pink shadow-md group-hover:scale-105 transition" />
+        <div class="leading-tight">
+          <span class="font-script text-xl sm:text-2xl text-brand-cocoa block">Jellycious Dessert</span>
+          <span class="text-[11px] sm:text-xs text-brand-pink font-semibold tracking-wide">donde el postre es nuestra especialidad</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-open-flyer" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-brand-berry bg-brand-blush hover:bg-pink-100 border border-pink-200 transition">
+          🎄 Ver Flyer
+        </button>
+        <button id="btn-open-cart" type="button" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-cocoa hover:bg-brand-berry text-white text-sm font-bold shadow-md transition">
+          <span>🛒</span>
+          <span class="hidden sm:inline">Mi Pedido</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold rounded-full bg-brand-pink text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-bg text-white relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 py-12 sm:py-16 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 text-center md:text-left space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-200 text-xs sm:text-sm font-semibold backdrop-blur-sm">
+          <span>✨</span> Edición Especial • Ventas Navideñas
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+          Endulza tu <span class="text-pink-300">Navidad</span> con postres artesanales
+        </h1>
+        <p class="text-pink-100/90 text-base sm:text-lg max-w-xl mx-auto md:mx-0">
+          Haz tu pedido y disfruta de nuestros deliciosos postres en esta Navidad. Coquito, Tres Leches, Flan de Queso, Polvorones y Quesitos hechos con amor.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+          <a href="#catalogo" class="px-6 py-3 rounded-full bg-brand-pink hover:bg-brand-hot text-white font-bold shadow-lg shadow-pink-900/40 transition">
+            Ver Menú Navideño ↓
+          </a>
+          <button id="btn-open-flyer-hero" type="button" class="px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold border border-white/25 backdrop-blur-sm transition">
+            🖼️ Ver Flyer Oficial
+          </button>
+          <a href="https://wa.me/17873682541?text=Hola%20Jellycious%20Dessert%2C%20quisiera%20hacer%20un%20pedido%20navide%C3%B1o%20%F0%9F%8E%84" target="_blank" rel="noopener" class="px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-lg transition">
+            💬 WhatsApp Directo
+          </a>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs sm:text-sm text-pink-100">
+          <span class="inline-flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-lg border border-white/10">📅 <strong>Entregas:</strong> 21 y 22 de diciembre</span>
+          <span class="inline-flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-lg border border-white/10">📞 <strong>787-368-2541</strong></span>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 flex justify-center">
+        <div class="relative">
+          <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-brand-pink via-amber-300 to-fuchsia-500 opacity-50 blur-xl"></div>
+          <img src="assets/logo.jpg" alt="Jellycious Dessert" class="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full object-cover ring-4 ring-white/90 shadow-2xl" />
+          <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white text-brand-cocoa px-4 py-1.5 rounded-full text-xs font-extrabold shadow-lg border border-pink-100">
+            💖 Bizcochos • Postres • Cupcakes
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main id="catalogo" class="flex-1 max-w-6xl w-full mx-auto px-4 py-10 sm:py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-pink">Menú Especial</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-cocoa mt-1">Nuestros Postres Navideños</h2>
+      </div>
+      <!-- Category Filters -->
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Info Banner -->
+    <section class="mt-12 rounded-3xl bg-gradient-to-r from-brand-blush via-white to-amber-50 border border-pink-200/80 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+      <div class="space-y-2 text-center md:text-left">
+        <h3 class="font-display text-2xl font-bold text-brand-cocoa">🎄 ¡Reserva con tiempo tu pedido navideño!</h3>
+        <p class="text-sm sm:text-base text-brand-cocoa/80 max-w-2xl">
+          Todas nuestras entregas de temporada se realizan los días <strong>21 y 22 de diciembre</strong>. Arma tu carrito aquí y envíanos tu pedido en un clic por WhatsApp.
+        </p>
+      </div>
+      <a href="https://wa.me/17873682541?text=Hola%20Jellycious%20Dessert%2C%20quiero%20reservar%20mi%20pedido%20para%20Navidad%20%F0%9F%8E%84" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-md transition">
+        💬 Escribir al 787-368-2541
+      </a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-cocoa text-pink-100 py-8 px-4 mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.jpg" alt="Jellycious Dessert" class="w-11 h-11 rounded-full object-cover ring-2 ring-brand-pink" />
+        <div>
+          <p class="font-script text-xl text-white">Jellycious Dessert</p>
+          <p class="text-xs text-pink-200/80">¡Gracias por apoyar nuestro negocio! 💖</p>
+        </div>
+      </div>
+      <div class="text-xs text-pink-200/80 space-y-1">
+        <p>Entregas Navideñas: <strong class="text-white">21 y 22 de diciembre</strong></p>
+        <p>WhatsApp: <a href="https://wa.me/17873682541" target="_blank" rel="noopener" class="text-amber-300 font-bold hover:underline">787-368-2541</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Cart Button -->
+  <button id="btn-floating-cart" type="button" class="fixed bottom-5 right-5 z-40 sm:hidden inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-brand-pink text-white font-extrabold shadow-2xl shadow-pink-900/40">
+    <span>🛒</span>
+    <span id="floating-cart-text">Ver Pedido (0)</span>
+  </button>
+
+  <!-- Cart Drawer -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-pink-100 flex items-center justify-between bg-brand-blush/60">
+        <div>
+          <h3 class="font-display text-xl font-extrabold text-brand-cocoa">🛒 Tu Pedido Navideño</h3>
+          <p class="text-xs text-brand-berry">Envío directo a WhatsApp (787-368-2541)</p>
+        </div>
+        <button id="btn-close-cart" type="button" class="w-9 h-9 rounded-full bg-white border border-pink-200 text-brand-cocoa hover:bg-pink-50 font-bold">✕</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 border-t border-pink-100 bg-brand-cream space-y-4">
+        <div class="grid grid-cols-1 gap-3">
+          <div>
+            <label for="customer-name" class="block text-xs font-bold text-brand-cocoa mb-1">Tu Nombre *</label>
+            <input id="customer-name" type="text" placeholder="Ej. María Rodríguez" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink" />
+          </div>
+          <div>
+            <label for="delivery-date" class="block text-xs font-bold text-brand-cocoa mb-1">Fecha de Entrega</label>
+            <select id="delivery-date" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink">
+              <option value="21 de diciembre">21 de diciembre</option>
+              <option value="22 de diciembre">22 de diciembre</option>
+            </select>
+          </div>
+          <div>
+            <label for="customer-notes" class="block text-xs font-bold text-brand-cocoa mb-1">Notas adicionales (opcional)</label>
+            <input id="customer-notes" type="text" placeholder="Ej. Retiro en la tarde / Dirección" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-pink-200/70">
+          <span class="text-sm font-bold text-brand-cocoa/80">Total estimado</span>
+          <span id="cart-total" class="text-2xl font-extrabold text-brand-pink">$0</span>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="btn-clear-cart" type="button" class="px-4 py-3 rounded-xl border border-pink-200 text-xs font-bold text-brand-cocoa hover:bg-pink-50 transition">
+            Vaciar
+          </button>
+          <button id="btn-send-whatsapp" type="button" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-lg transition">
+            💬 Enviar Pedido por WhatsApp
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Flyer Lightbox Modal -->
+  <div id="flyer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="flyer-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 max-w-lg w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 bg-brand-cocoa text-white">
+        <span class="font-bold text-sm">🎄 Flyer Oficial — Ventas Navideñas</span>
+        <button id="btn-close-flyer" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-bold">✕</button>
+      </div>
+      <div class="bg-black flex items-center justify-center max-h-[82vh] overflow-auto">
+        <img src="assets/flyer.jpg" alt="Flyer Ventas Navideñas Jellycious Dessert" class="w-full h-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-brand-cocoa text-white text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+{
+  "negocio": {
+    "nombre": "Jellycious Dessert",
+    "slogan": "donde el postre es nuestra especialidad",
+    "campana": "Ventas Navideñas",
+    "mensaje": "Haz tu pedido y disfruta de nuestros deliciosos postres en esta Navidad.",
+    "entregas": ["21 de diciembre", "22 de diciembre"],
+    "telefono": "787-368-2541",
+    "whatsapp": "17873682541"
+  },
+  "categorias": [
+    { "id": "todos", "nombre": "Todos", "icono": "✨" },
+    { "id": "bebidas", "nombre": "Coquito", "icono": "🥛" },
+    { "id": "postres", "nombre": "Postres", "icono": "🍰" },
+    { "id": "docenas", "nombre": "Por Docena", "icono": "🥐" }
+  ],
+  "productos": [
+    {
+      "id": "coquito-12oz",
+      "nombre": "Coquito",
+      "subtitulo": "Botella de 12 oz",
+      "categoria": "bebidas",
+      "badge": "Más Pedido",
+      "emoji": "🥛",
+      "accent": "from-rose-500 to-pink-600",
+      "descripcion": "Cremoso coquito artesanal navideño de 12 oz, preparado al estilo tradicional puertorriqueño. Disponible con o sin ron en tres sabores irresistibles.",
+      "sabores": ["Regular", "Nutella", "Pistacho"],
+      "opciones": [
+        { "id": "sin-ron", "label": "Sin ron (12 oz)", "precio": 12 },
+        { "id": "con-ron", "label": "Con ron (12 oz)", "precio": 15 }
+      ]
+    },
+    {
+      "id": "tres-leches",
+      "nombre": "Tres Leches",
+      "subtitulo": "Porción individual",
+      "categoria": "postres",
+      "badge": "Favorito",
+      "emoji": "🍰",
+      "accent": "from-amber-400 to-rose-500",
+      "descripcion": "Bizcocho esponjoso bañado en nuestra mezcla especial de tres leches, coronado con crema batida, toque de canela y cereza.",
+      "sabores": ["Regular", "Nutella"],
+      "opciones": [
+        { "id": "porcion", "label": "Porción", "precio": 8 }
+      ]
+    },
+    {
+      "id": "flan-de-queso",
+      "nombre": "Flan de Queso",
+      "subtitulo": "Porción individual",
+      "categoria": "postres",
+      "badge": "Clásico",
+      "emoji": "🍮",
+      "accent": "from-amber-500 to-orange-500",
+      "descripcion": "Suave y cremoso flan de queso crema bañado en caramelo dorado artesanal. El clásico que no puede faltar en tu mesa navideña.",
+      "sabores": [],
+      "opciones": [
+        { "id": "porcion", "label": "Porción", "precio": 5 }
+      ]
+    },
+    {
+      "id": "polvorones",
+      "nombre": "Polvorones",
+      "subtitulo": "Docena (12 unidades)",
+      "categoria": "docenas",
+      "badge": "Navideño",
+      "emoji": "🍪",
+      "accent": "from-pink-500 to-fuchsia-600",
+      "descripcion": "Tradicionales polvorones que se derriten en la boca, espolvoreados con azúcar pulverizada. Perfectos para compartir o regalar.",
+      "sabores": [],
+      "opciones": [
+        { "id": "regular", "label": "Docena Regular", "precio": 18 },
+        { "id": "nutella", "label": "Docena de Nutella", "precio": 20 },
+        { "id": "pistacho", "label": "Docena de Pistacho", "precio": 20 }
+      ]
+    },
+    {
+      "id": "quesitos",
+      "nombre": "Quesitos",
+      "subtitulo": "Docena (12 unidades)",
+      "categoria": "docenas",
+      "badge": "Recién Horneados",
+      "emoji": "🥐",
+      "accent": "from-yellow-500 to-amber-600",
+      "descripcion": "Crujiente hojaldre dorado relleno de delicioso queso crema dulce con glaseado brillante. Ideales para tus reuniones festivas.",
+      "sabores": [],
+      "opciones": [
+        { "id": "docena", "label": "Docena (12 uds)", "precio": 12 }
+      ]
+    }
+  ]
+}
